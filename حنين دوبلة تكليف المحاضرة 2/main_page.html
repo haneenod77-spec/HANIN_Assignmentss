@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>معمل الويب 3: تخزين البيانات ومكتبة jQuery - البوابة التعليمية الرسمية</title>
+  <style>
+    body {
+      font-family: 'Simplified Arabic', 'Traditional Arabic', Tahoma, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #1a1a1a;
+      background-color: #f3f0f8;
+      margin: 0;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #dcd4e9;
+      border-radius: 4px;
+      padding: 40px 50px;
+    }
+
+    .header-academic {
+      border-bottom: 2px solid #4b3f72;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .university-title {
+      font-size: 16px;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+    .course-title {
+      font-size: 24px;
+      color: #4b3f72;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .lab-title {
+      font-size: 19px;
+      color: #6b5a9a;
+      font-weight: 600;
+    }
+
+    .intro-paragraph {
+      text-align: justify;
+      margin-bottom: 30px;
+      background-color: #f3f0f8;
+      border: 1px solid #dcd4e9;
+      border-right: 4px solid #4b3f72;
+      padding: 16px 20px;
+    }
+
+    .modules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .module-card {
+      border: 1px solid #dcd4e9;
+      border-radius: 4px;
+      padding: 22px 26px;
+      background-color: #ffffff;
+    }
+    .module-card.c1 { border-right: 5px solid #4b3f72; }
+    .module-card.c2 { border-right: 5px solid #3b746d; }
+    .module-card.c3 { border-right: 5px solid #72569b; }
+    .module-card.c4 { border-right: 5px solid #5b4b8a; }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .module-title {
+      font-size: 19px;
+      font-weight: bold;
+      margin: 0;
+      color: #2d3748;
+    }
+    .module-badge {
+      font-size: 13px;
+      background-color: #eeeaf5;
+      border: 1px solid #cbd5e0;
+      padding: 3px 10px;
+      border-radius: 3px;
+      color: #4a5568;
+    }
+
+    .module-desc {
+      font-size: 15px;
+      color: #4a5568;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .module-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-theory {
+      display: inline-block;
+      background-color: #4b3f72;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 18px;
+      font-size: 15px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .btn-theory:hover {
+      background-color: #45386f;
+      color: #ffffff;
+    }
+    .btn-practical {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #4b3f72;
+      border: 1px solid #4b3f72;
+      text-decoration: none;
+      padding: 8px 18px;
+      font-size: 15px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .btn-practical:hover {
+      background-color: #eeeaf5;
+    }
+
+    .footer-academic {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #dcd4e9;
+      text-align: center;
+      font-size: 14px;
+      color: #718096;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header-academic">
+    <div class="university-title">جامعة العلوم والتكنولوجيا | قسم تقنية المعلومات وحوسبة الويب</div>
+    <div class="course-title">مقرر: تقنيات وتطوير تطبيقات الويب (Web Technologies)</div>
+    <div class="lab-title">المعمل الثالث: معمارية حفظ الحالة (Web Storage & Cookies) وأساسيات مكتبة (jQuery)</div>
+  </div>
+
+  <div class="intro-paragraph">
+    <strong>دليل دراسة المعمل:</strong>
+    تم إعداد المحتوى الأكاديمي والعملي لهذا المعمل وفق منهجية تعليمية رصينة؛ حيث تشتمل كل وحدة على 
+    <strong>محاضرة نظرية تفصيلية مقسمة إلى 4 صفحات</strong> تشرح المفاهيم المعمارية، وتبادل الترويسات، والأمن البرمجي، مدعومة بأمثلة واقعية. 
+    وفي نهاية كل محاضرة يوجد زر مباشر للانتقال إلى <strong>الواجهة التطبيقية التفاعلية</strong> لتطبيق المهارات المكتسبة عملياً.
+  </div>
+
+  <div class="modules-list">
+
+    
+    <div class="module-card c1">
+      <div class="module-header">
+        <h3 class="module-title">1. التخزين المحلي الدائم (localStorage API)</h3>
+        <span class="module-badge">المجلد: /localstorage</span>
+      </div>
+      <div class="module-desc">
+        دراسة التخزين الدائم على جانب العميل، حل مشكلة بروتوكول HTTP عديم الحالة، سعة التخزين (5-10MB)، الدوال الأربع (CRUD)، التسلسل عبر JSON، والاعتبارات الأمنية لحماية التطبيق من ثغرات XSS.
+      </div>
+      <div class="module-actions">
+        <a href="localstorage/index.html" class="btn-theory">بدء المحاضرة النظرية (4 صفحات) ➔</a>
+        <a href="localstorage/01_localstorage.html" class="btn-practical">التطبيق العملي المباشر: قائمة مهام الطالب</a>
+      </div>
+    </div>
+
+    
+    <div class="module-card c2">
+      <div class="module-header">
+        <h3 class="module-title">2. تخزين بيانات الجلسة المؤقتة (sessionStorage API)</h3>
+        <span class="module-badge">المجلد: /ssesion</span>
+      </div>
+      <div class="module-desc">
+        دراسة معمارية الجلسة المرتبطة بتبويب المتصفح الواحد (Tab-Isolated Context)، سلوك الصمود عند التحديث (F5) والمحو التلقائي عند إغلاق التبويب، وتطبيقات النماذج متعددة الخطوات ومسودات الأمان المؤقتة.
+      </div>
+      <div class="module-actions">
+        <a href="ssesion/index.html" class="btn-theory" style="background-color: #3b746d;">بدء المحاضرة النظرية (4 صفحات) ➔</a>
+        <a href="ssesion/02_sessionstorage.html" class="btn-practical" style="color: #3b746d; border-color: #3b746d;">التطبيق العملي المباشر: حفظ المسودة المؤقتة</a>
+      </div>
+    </div>
+
+    
+    <div class="module-card c3">
+      <div class="module-header">
+        <h3 class="module-title">3. معمارية ملفات تعريف الارتباط (HTTP Cookies)</h3>
+        <span class="module-badge">المجلد: /cookies</span>
+      </div>
+      <div class="module-desc">
+        النشأة التاريخية عام 1994، تبادل الترويسات الشبكية (Set-Cookie و Cookie Headers)، سعة 4KB، خصائص التحكم بالعمر الزمني (Max-Age و Expires)، رايات الأمان العظمى (HttpOnly, Secure, SameSite)، واستراتيجيات الإلغاء والحذف البرمجي.
+      </div>
+      <div class="module-actions">
+        <a href="cookies/index.html" class="btn-theory" style="background-color: #72569b;">بدء المحاضرة النظرية (4 صفحات) ➔</a>
+        <a href="cookies/cookes.html" class="btn-practical" style="color: #72569b; border-color: #72569b;">التطبيق العملي المباشر: تفضيلات المستخدم بعمر زمني</a>
+      </div>
+    </div>
+
+    
+    <div class="module-card c4">
+      <div class="module-header">
+        <h3 class="module-title">4. أساسيات ومعمارية مكتبة (jQuery Fundamentals)</h3>
+        <span class="module-badge">المجلد: /jquery</span>
+      </div>
+      <div class="module-desc">
+        نشأة المكتبة عام 2006 لحل كابوس توافق المتصفحات، القاعدة الذهبية $(selector).action()، كائن التغليف (Wrapper Object)، حدث $(document).ready()، دوال التلاعب بالمحتوى والأنماط، محرك التأثيرات والانتقالات، وتفويض الأحداث (Event Delegation) للعناصر الديناميكية.
+      </div>
+      <div class="module-actions">
+        <a href="jquery/index.html" class="btn-theory" style="background-color: #5b4b8a;">بدء المحاضرة النظرية (4 صفحات) ➔</a>
+        <a href="jquery/04_jquery_basics.html" class="btn-practical" style="color: #5b4b8a; border-color: #5b4b8a;">التطبيق العملي المباشر: معمل jQuery التفاعلي</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-academic">
+    تم إعداد وتطوير المحاضرات والواجهات العملية وفق المعايير الأكاديمية الرسمية لمقرر تطوير تطبيقات الويب.
+  </div>
+
+</div>
+
+</body>
+</html>
